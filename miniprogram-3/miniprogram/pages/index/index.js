@@ -83,6 +83,10 @@ Component({
       wx.navigateTo({ url: '/pages/export/export' })
     },
 
+    goToData() {
+      wx.navigateTo({ url: '/pages/data/data' })
+    },
+
     goToTeachers() {
       wx.navigateTo({ url: '/pages/teacher/teacher' })
     },

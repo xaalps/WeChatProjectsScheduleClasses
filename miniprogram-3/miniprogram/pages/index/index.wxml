@@ -65,6 +65,11 @@
       <view class="func-name">生成测试数据</view>
       <view class="func-desc">一键生成并排课</view>
     </view>
+    <view class="func-card" bindtap="goToData">
+      <view class="func-icon">📊</view>
+      <view class="func-name">数据管理</view>
+      <view class="func-desc">导入导出与统计</view>
+    </view>
   </view>
 
   <!-- 底部状态区 -->

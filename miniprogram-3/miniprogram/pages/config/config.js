@@ -1,7 +1,8 @@
 const db = require('../../utils/db.js');
 const util = require('../../utils/util.js');
+const visitor = require('../../utils/visitor.js');
 
-Page({
+Component({
   data: {
     // 作息节次
     slots: [
@@ -12,10 +13,9 @@ Page({
     ],
     editingSlot: null,
     // 学期周次
-    weeks: Array.from({ length: 16 }, (_, i) => ({
-      week: i + 1,
-      enabled: true
-    })),
+    semesterWeeks: 16,
+    weekOptions: [12, 14, 15, 16, 17, 18, 20],
+    weeks: [],
     // 每周上课天数
     weekdays: 5,
     weekdayOptions: [5, 6, 7],
@@ -23,144 +23,153 @@ Page({
     isModified: false
   },
 
-  onLoad() {
-    this.loadConfig();
-  },
-
-  loadConfig() {
-    const configs = db.getAll('config') || [];
-    const timeConfig = configs.find(c => c.key === 'timeSlots');
-    const weekConfig = configs.find(c => c.key === 'enabledWeeks');
-    const weekdayConfig = configs.find(c => c.key === 'weekdays');
-
-    if (timeConfig && timeConfig.value) {
-      this.setData({ slots: timeConfig.value });
-    }
-
-    if (weekConfig && weekConfig.value) {
-      this.setData({ weeks: weekConfig.value });
-    } else {
-      // 默认全开
-      const weeks = Array.from({ length: 16 }, (_, i) => ({
-        week: i + 1,
-        enabled: true
-      }));
-      this.setData({ weeks });
-    }
-
-    if (weekdayConfig && weekdayConfig.value !== undefined) {
-      this.setData({ weekdays: weekdayConfig.value });
+  lifetimes: {
+    attached() {
+      this.loadConfig();
     }
   },
 
-  // 作息节次操作
-  addSlot() {
-    const slots = this.data.slots;
-    const newId = slots.length > 0 ? slots[slots.length - 1].id + 1 : 1;
-    const newSlot = {
-      id: newId,
-      name: `第${newId * 2 - 1}-${newId * 2}节`,
-      startTime: '18:00',
-      endTime: '19:40'
-    };
-    this.setData({
-      slots: [...slots, newSlot],
-      isModified: true
-    });
-  },
-
-  deleteSlot(e) {
-    const index = e.currentTarget.dataset.index;
-    const slots = this.data.slots;
-    if (slots.length <= 1) {
-      util.showToast('至少保留一个节次', 'none');
-      return;
+  pageLifetimes: {
+    show() {
+      this.loadConfig();
     }
-    slots.splice(index, 1);
-    this.setData({ slots, isModified: true });
   },
 
-  editSlot(e) {
-    const index = e.currentTarget.dataset.index;
-    this.setData({ editingSlot: index });
-  },
+  methods: {
+    loadConfig() {
+      var configs = db.getAll('config') || [];
+      var timeConfig = null, weekConfig = null, weekdayConfig = null;
+      for (var i = 0; i < configs.length; i++) {
+        if (configs[i].key === 'timeSlots') timeConfig = configs[i];
+        if (configs[i].key === 'enabledWeeks') weekConfig = configs[i];
+        if (configs[i].key === 'weekdays') weekdayConfig = configs[i];
+      }
 
-  onSlotStartTimeChange(e) {
-    const index = this.data.editingSlot;
-    const slots = this.data.slots;
-    slots[index].startTime = e.detail.value;
-    this.setData({ slots });
-  },
+      var semesterWeeks = 16;
+      var weeks = this._buildWeekGrid(16);
 
-  onSlotEndTimeChange(e) {
-    const index = this.data.editingSlot;
-    const slots = this.data.slots;
-    slots[index].endTime = e.detail.value;
-    this.setData({ slots });
-  },
+      if (weekConfig && weekConfig.value !== undefined) {
+        semesterWeeks = weekConfig.value.totalWeeks || 16;
+        weeks = weekConfig.value.weeks || this._buildWeekGrid(semesterWeeks);
+      } else if (weekConfig && Array.isArray(weekConfig.value)) {
+        weeks = weekConfig.value;
+        semesterWeeks = weeks.length;
+      }
 
-  finishEditSlot() {
-    this.setData({ editingSlot: null, isModified: true });
-  },
+      this.setData({
+        slots: (timeConfig && timeConfig.value) ? timeConfig.value : this.data.slots,
+        weeks: weeks,
+        semesterWeeks: semesterWeeks,
+        weekdays: (weekdayConfig && weekdayConfig.value !== undefined) ? weekdayConfig.value : 5
+      });
+    },
 
-  // 周次操作
-  toggleWeek(e) {
-    const index = e.currentTarget.dataset.index;
-    const weeks = this.data.weeks;
-    weeks[index].enabled = !weeks[index].enabled;
-    this.setData({ weeks, isModified: true });
-  },
+    _buildWeekGrid(total) {
+      var weeks = [];
+      for (var i = 1; i <= total; i++) {
+        weeks.push({ week: i, enabled: true });
+      }
+      return weeks;
+    },
 
-  // 每周上课天数
-  onWeekdayChange(e) {
-    const value = this.data.weekdayOptions[e.detail.value];
-    this.setData({ weekdays: value, isModified: true });
-  },
+    onSemesterWeeksChange(e) {
+      var options = this.data.weekOptions;
+      var newVal = options[e.detail.value];
+      var weeks = this._buildWeekGrid(newVal);
+      this.setData({
+        semesterWeeks: newVal,
+        weeks: weeks,
+        isModified: true
+      });
+    },
 
-  // 保存配置
-  saveConfig() {
-    // 更新/创建作息节次配置
-    const configs = db.getAll('config') || [];
-    let timeConfigIdx = configs.findIndex(c => c.key === 'timeSlots');
-    const timeConfig = {
-      key: 'timeSlots',
-      value: this.data.slots,
-      updatedAt: new Date().toISOString()
-    };
-    if (timeConfigIdx >= 0) {
-      configs[timeConfigIdx] = timeConfig;
-    } else {
-      configs.push(timeConfig);
+    // 作息节次操作
+    addSlot() {
+      var slots = this.data.slots;
+      var newId = slots.length > 0 ? slots[slots.length - 1].id + 1 : 1;
+      var newSlot = {
+        id: newId,
+        name: '第' + (newId * 2 - 1) + '-' + (newId * 2) + '节',
+        startTime: '18:00',
+        endTime: '19:40'
+      };
+      this.setData({
+        slots: slots.concat([newSlot]),
+        isModified: true
+      });
+    },
+
+    deleteSlot(e) {
+      var index = e.currentTarget.dataset.index;
+      var slots = this.data.slots;
+      if (slots.length <= 1) {
+        util.showToast('至少保留一个节次', 'none');
+        return;
+      }
+      slots.splice(index, 1);
+      this.setData({ slots: slots, isModified: true });
+    },
+
+    editSlot(e) {
+      this.setData({ editingSlot: e.currentTarget.dataset.index });
+    },
+
+    onSlotStartTimeChange(e) {
+      var idx = this.data.editingSlot;
+      var slots = this.data.slots;
+      slots[idx].startTime = e.detail.value;
+      this.setData({ slots: slots });
+    },
+
+    onSlotEndTimeChange(e) {
+      var idx = this.data.editingSlot;
+      var slots = this.data.slots;
+      slots[idx].endTime = e.detail.value;
+      this.setData({ slots: slots });
+    },
+
+    finishEditSlot() {
+      this.setData({ editingSlot: null, isModified: true });
+    },
+
+    // 周次操作
+    toggleWeek(e) {
+      var idx = e.currentTarget.dataset.index;
+      var weeks = this.data.weeks;
+      weeks[idx].enabled = !weeks[idx].enabled;
+      this.setData({ weeks: weeks, isModified: true });
+    },
+
+    // 每周上课天数
+    onWeekdayChange(e) {
+      var value = this.data.weekdayOptions[e.detail.value];
+      this.setData({ weekdays: value, isModified: true });
+    },
+
+    // 保存配置
+    saveConfig() {
+      var self = this;
+      var configs = db.getAll('config') || [];
+
+      var saveOrUpdate = function(key, value) {
+        var idx = -1;
+        for (var i = 0; i < configs.length; i++) {
+          if (configs[i].key === key) { idx = i; break; }
+        }
+        var entry = { key: key, value: value, updatedAt: new Date().toISOString() };
+        if (idx >= 0) configs[idx] = entry; else configs.push(entry);
+      };
+
+      saveOrUpdate('timeSlots', this.data.slots);
+      saveOrUpdate('enabledWeeks', {
+        totalWeeks: this.data.semesterWeeks,
+        weeks: this.data.weeks
+      });
+      saveOrUpdate('weekdays', this.data.weekdays);
+
+      wx.setStorageSync('scheduler_config', configs);
+      this.setData({ isModified: false });
+      util.showToast('配置已保存', 'success');
     }
-
-    let weekConfigIdx = configs.findIndex(c => c.key === 'enabledWeeks');
-    const weekConfig = {
-      key: 'enabledWeeks',
-      value: this.data.weeks,
-      updatedAt: new Date().toISOString()
-    };
-    if (weekConfigIdx >= 0) {
-      configs[weekConfigIdx] = weekConfig;
-    } else {
-      configs.push(weekConfig);
-    }
-
-    let weekdayConfigIdx = configs.findIndex(c => c.key === 'weekdays');
-    const weekdayConfig = {
-      key: 'weekdays',
-      value: this.data.weekdays,
-      updatedAt: new Date().toISOString()
-    };
-    if (weekdayConfigIdx >= 0) {
-      configs[weekdayConfigIdx] = weekdayConfig;
-    } else {
-      configs.push(weekdayConfig);
-    }
-
-    // 保存到本地存储 (通过 db.js 统一 key)
-    wx.setStorageSync('scheduler_config', configs);
-
-    this.setData({ isModified: false });
-    util.showToast('配置已保存', 'success');
   }
 });

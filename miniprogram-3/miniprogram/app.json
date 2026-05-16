@@ -1,6 +1,7 @@
 {
   "pages": [
     "pages/index/index",
+    "pages/data/data",
     "pages/teacher/teacher",
     "pages/teacher-edit/teacher-edit",
     "pages/class/class",

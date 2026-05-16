@@ -1,3 +1,5 @@
+<nav-bar title="系统配置" />
+
 <view class="container">
   <view class="section">
     <view class="section-title">作息节次配置</view>
@@ -27,9 +29,15 @@
   </view>
 
   <view class="section">
-    <view class="section-title">学期周次配置（共16周）</view>
+    <view class="section-title">学期周次配置（共{{semesterWeeks}}周）</view>
+    <view class="form-group">
+      <view class="form-label">学期总周数</view>
+      <picker mode="selector" range="{{weekOptions}}" bindchange="onSemesterWeeksChange">
+        <view class="picker-value">{{semesterWeeks}} 周</view>
+      </picker>
+    </view>
     <view class="week-grid">
-      <view class="week-item {{week.enabled ? 'week-enabled' : 'week-disabled'}}" 
+      <view class="week-item {{week.enabled ? 'week-enabled' : 'week-disabled'}}"
             wx:for="{{weeks}}" wx:key="week"
             bindtap="toggleWeek" data-index="{{index}}">
         <view class="week-num">第{{item.week}}周</view>
