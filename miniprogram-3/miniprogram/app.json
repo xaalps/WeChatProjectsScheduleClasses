@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/teacher/teacher",
+    "pages/teacher-edit/teacher-edit",
+    "pages/class/class",
+    "pages/class-edit/class-edit",
+    "pages/room/room",
+    "pages/room-edit/room-edit",
+    "pages/course/course",
+    "pages/course-edit/course-edit",
+    "pages/config/config",
+    "pages/schedule/schedule",
+    "pages/timetable/timetable",
+    "pages/export/export"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "高校排课系统",
+    "navigationBarBackgroundColor": "#4A6CF7",
+    "backgroundColor": "#F5F6FA"
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "lazyCodeLoading": "requiredComponents"
+}

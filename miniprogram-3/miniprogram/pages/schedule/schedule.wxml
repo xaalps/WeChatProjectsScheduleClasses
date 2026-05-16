@@ -1,0 +1,96 @@
+<view class="container">
+  <view class="status-section">
+    <view class="status-row">
+      <view class="status-item">
+        <text class="status-label">排课状态</text>
+        <text class="status-value {{stats.arranged > 0 ? 'status-ok' : 'status-pending'}}">
+          {{stats.arranged > 0 ? '已排课' : '未排课'}}
+        </text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">课程总数</text>
+        <text class="status-value">{{stats.totalCourses}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">已排课程</text>
+        <text class="status-value">{{stats.arranged}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="action-section">
+    <button class="btn-auto-schedule {{canSchedule ? '' : 'btn-disabled'}}"
+            bindtap="autoSchedule"
+            disabled="{{isLoading || !canSchedule}}">
+      <text class="btn-icon">&#9889;</text>
+      <text class="btn-text">{{isLoading ? '排课中...' : '一键自动排课'}}</text>
+    </button>
+    <button class="btn-clear" bindtap="clearSchedules" disabled="{{stats.arranged === 0}}">
+      清空排课
+    </button>
+  </view>
+
+  <view class="result-section" wx:if="{{scheduleResult}}">
+    <view class="section-title">排课结果</view>
+    <view class="result-summary">
+      <view class="result-item success">
+        <text class="result-num">{{scheduleResult.schedules ? scheduleResult.schedules.length : 0}}</text>
+        <text class="result-label">成功排课</text>
+      </view>
+      <view class="result-item {{hasConflicts ? 'warning' : 'success'}}">
+        <text class="result-num">{{scheduleResult.conflicts ? scheduleResult.conflicts.length : 0}}</text>
+        <text class="result-label">冲突数</text>
+      </view>
+    </view>
+    <view class="conflict-list" wx:if="{{hasConflicts}}">
+      <view class="conflict-title">冲突详情</view>
+      <view class="conflict-item" wx:for="{{scheduleResult.conflicts}}" wx:key="courseId">
+        <text class="conflict-text">{{item.courseName}}: {{item.reason}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="preview-section" wx:if="{{hasTimeSlots}}">
+    <view class="section-title">课程预览</view>
+    <scroll-view scroll-x="true" class="preview-table">
+      <view class="preview-inner">
+        <view class="preview-row preview-header">
+          <view class="preview-cell slot-col">节次</view>
+          <view class="preview-cell">周一</view>
+          <view class="preview-cell">周二</view>
+          <view class="preview-cell" wx:if="{{weekdays >= 3}}">周三</view>
+          <view class="preview-cell" wx:if="{{weekdays >= 4}}">周四</view>
+          <view class="preview-cell" wx:if="{{weekdays >= 5}}">周五</view>
+          <view class="preview-cell" wx:if="{{weekdays >= 6}}">周六</view>
+          <view class="preview-cell" wx:if="{{weekdays >= 7}}">周日</view>
+        </view>
+        <view class="preview-row" wx:for="{{previewGrid}}" wx:key="_idx">
+          <view class="preview-cell slot-col">{{item.slotLabel}}</view>
+          <view class="preview-cell {{cell ? 'has-course' : 'empty-cell'}}"
+                wx:for="{{item.cells}}" wx:for-item="cell" wx:key="_dayIdx">
+            <view wx:if="{{cell}}" class="cell-content">
+              <text class="cell-course">{{cell.courseName}}</text>
+              <text class="cell-room">{{cell.roomName}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="empty-preview" wx:if="{{previewGrid.length === 0}}">
+      <text>暂无排课数据，请先点击「一键自动排课」</text>
+    </view>
+  </view>
+
+  <view class="preview-section" wx:if="{{!hasTimeSlots}}">
+    <view class="section-title">课程预览</view>
+    <view class="empty-preview">
+      <text>请先在系统配置中设置作息时间</text>
+    </view>
+  </view>
+
+  <view class="footer-bar">
+    <button class="btn-adjust" bindtap="goToTimetable" disabled="{{stats.arranged === 0}}">
+      手动微调课表
+    </button>
+  </view>
+</view>

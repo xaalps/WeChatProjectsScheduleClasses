@@ -1,0 +1,31 @@
+<nav-bar title="教师管理" />
+
+<view class="page-container">
+  <view class="stat-bar">
+    <text class="stat-text">共 {{totalCount}} 名教师</text>
+  </view>
+
+  <view class="list">
+    <view class="list-item" wx:for="{{teachers}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onTeacherTap">
+      <view class="item-content">
+        <view class="item-title">{{item.name}}</view>
+        <view class="item-desc">{{item.department || '未设置院系'}}</view>
+        <view class="item-extra">授课课程：{{item.courseCount}} 门</view>
+      </view>
+      <view class="item-actions">
+        <view class="action-delete" catchtap="onDeleteTeacher" data-id="{{item.id}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{teachers.length === 0}}">
+    暂无教师，点击右下角添加
+  </view>
+</view>
+
+<view class="fab" bindtap="onAddTeacher">
+  <text class="fab-icon">+</text>
+</view>

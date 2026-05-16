@@ -1,0 +1,31 @@
+<nav-bar title="班级管理" />
+
+<view class="page-container">
+  <view class="stat-bar">
+    <text class="stat-text">共 {{totalCount}} 个班级</text>
+  </view>
+
+  <view class="list">
+    <view class="list-item" wx:for="{{classes}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onClassTap">
+      <view class="item-content">
+        <view class="item-title">{{item.grade}}级 {{item.major}} {{item.className}}</view>
+        <view class="item-desc">人数：{{item.studentCount || 0}} 人</view>
+        <view class="item-extra">关联课程：{{item.courseCount}} 门</view>
+      </view>
+      <view class="item-actions">
+        <view class="action-delete" catchtap="onDeleteClass" data-id="{{item.id}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{classes.length === 0}}">
+    暂无班级，点击右下角添加
+  </view>
+</view>
+
+<view class="fab" bindtap="onAddClass">
+  <text class="fab-icon">+</text>
+</view>

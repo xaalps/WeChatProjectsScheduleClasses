@@ -1,0 +1,280 @@
+/* pages/schedule/schedule.wxss - 排课页样式 */
+.container {
+  padding: 20rpx;
+  background: #F5F6FA;
+  min-height: 100vh;
+  padding-bottom: 120rpx;
+}
+
+.status-section {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.status-item {
+  text-align: center;
+  flex: 1;
+}
+
+.status-label {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.status-value {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  display: block;
+}
+
+.status-ok {
+  color: #52C41A;
+}
+
+.status-pending {
+  color: #FF6B6B;
+}
+
+.action-section {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.btn-auto-schedule {
+  width: 100%;
+  background: linear-gradient(135deg, #4A6CF7 0%, #6B8CFF 100%);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 30rpx 0;
+  border-radius: 12rpx;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20rpx;
+}
+
+.btn-auto-schedule.btn-disabled {
+  background: #CCCCCC;
+}
+
+.btn-icon {
+  font-size: 40rpx;
+  margin-right: 12rpx;
+}
+
+.btn-text {
+  font-size: 32rpx;
+}
+
+.btn-clear {
+  width: 100%;
+  background: #FFFFFF;
+  color: #FF6B6B;
+  font-size: 28rpx;
+  padding: 20rpx 0;
+  border-radius: 12rpx;
+  border: 2rpx solid #FF6B6B;
+}
+
+.result-section {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.result-summary {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20rpx;
+}
+
+.result-item {
+  text-align: center;
+  padding: 20rpx 40rpx;
+  border-radius: 12rpx;
+}
+
+.result-item.success {
+  background: #E6F7FF;
+}
+
+.result-item.warning {
+  background: #FFF7E6;
+}
+
+.result-num {
+  font-size: 48rpx;
+  font-weight: bold;
+  display: block;
+  color: #333333;
+}
+
+.result-label {
+  font-size: 24rpx;
+  color: #666666;
+  display: block;
+  margin-top: 8rpx;
+}
+
+.conflict-list {
+  border-top: 1rpx solid #F0F0F0;
+  padding-top: 20rpx;
+}
+
+.conflict-title {
+  font-size: 26rpx;
+  font-weight: bold;
+  color: #FF6B6B;
+  margin-bottom: 16rpx;
+}
+
+.conflict-item {
+  background: #FFF7E6;
+  padding: 16rpx 20rpx;
+  border-radius: 8rpx;
+  margin-bottom: 10rpx;
+}
+
+.conflict-text {
+  font-size: 24rpx;
+  color: #FF6B6B;
+}
+
+.preview-section {
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.preview-table {
+  width: 100%;
+  white-space: nowrap;
+}
+
+.preview-inner {
+  display: inline-block;
+}
+
+.preview-row {
+  display: flex;
+}
+
+.preview-header {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+
+.preview-cell {
+  width: 140rpx;
+  min-height: 80rpx;
+  padding: 10rpx;
+  text-align: center;
+  border: 1rpx solid #F0F0F0;
+  background: #FFFFFF;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.slot-col {
+  width: 120rpx;
+  min-width: 120rpx;
+  background: #F5F6FA;
+  font-weight: bold;
+  font-size: 24rpx;
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.preview-header .preview-cell {
+  background: #4A6CF7;
+  color: #FFFFFF;
+  font-size: 26rpx;
+  font-weight: bold;
+}
+
+.has-course {
+  background: linear-gradient(135deg, #E6F7FF 0%, #BAE7FF 100%);
+}
+
+.empty-cell {
+  background: #F9F9F9;
+}
+
+.cell-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+}
+
+.cell-course {
+  font-size: 24rpx;
+  color: #333333;
+  display: block;
+  line-height: 1.4;
+}
+
+.cell-room {
+  font-size: 20rpx;
+  color: #666666;
+  display: block;
+  line-height: 1.4;
+}
+
+.empty-preview {
+  text-align: center;
+  padding: 60rpx 0;
+  color: #999999;
+  font-size: 28rpx;
+}
+
+.footer-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #FFFFFF;
+  padding: 20rpx 30rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
+}
+
+.btn-adjust {
+  width: 100%;
+  background: #FFFFFF;
+  color: #4A6CF7;
+  font-size: 32rpx;
+  font-weight: bold;
+  padding: 24rpx 0;
+  border-radius: 12rpx;
+  border: 2rpx solid #4A6CF7;
+}
+
+.btn-adjust[disabled] {
+  color: #CCCCCC;
+  border-color: #CCCCCC;
+}

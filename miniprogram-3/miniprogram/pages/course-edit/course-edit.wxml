@@ -1,0 +1,64 @@
+<nav-bar title="{{title}}" />
+
+<view class="page-container">
+  <view class="form-group">
+    <text class="form-label">课程名称</text>
+    <input class="form-input" placeholder="请输入课程名称" value="{{form.name}}" bindinput="onInputName" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">授课教师</text>
+    <picker mode="selector" range="{{teacherNames}}" value="{{teacherIndex}}" bindchange="onTeacherChange">
+      <view class="form-input picker-input">
+        {{teacherNames[teacherIndex] || '请选择教师'}}
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">对应班级（可多选）</text>
+    <view class="ct-list">
+      <view wx:for="{{classes}}" wx:key="id"
+            class="ct-btn {{form.classIds.indexOf(item.id) > -1 ? 'ct-btn-sel' : ''}}"
+            bindtap="onClassTap" data-id="{{item.id}}"
+            hover-class="ct-btn-hover">
+        <text>{{item.grade}}级 {{item.major}} {{item.className}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">周课时数</text>
+    <input class="form-input" type="number" placeholder="请输入周课时数" value="{{form.weeklyHours}}" bindinput="onInputWeeklyHours" />
+  </view>
+
+  <view class="form-group form-group-row">
+    <text class="form-label">是否连堂</text>
+    <switch checked="{{form.isContinuous}}" bindchange="onContinuousChange" color="#4A6CF7" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">授课周次（可多选）</text>
+    <view class="ct-list ct-week-list">
+      <view wx:for="{{weeks}}" wx:key="*this"
+            class="ct-btn {{form.teachingWeeks.indexOf(item) > -1 ? 'ct-btn-sel' : ''}}"
+            bindtap="onWeekTap" data-week="{{item}}"
+            hover-class="ct-btn-hover">
+        <text>{{item}}周</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">所需教室类型</text>
+    <picker mode="selector" range="{{roomTypes}}" value="{{roomTypeIndex}}" bindchange="onRoomTypeChange">
+      <view class="form-input picker-input">
+        {{form.requiredRoomType}}
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+</view>
