@@ -1,0 +1,52 @@
+<nav-bar title="{{title}}" />
+
+<view class="page-container">
+  <view class="form-group">
+    <text class="form-label">年级</text>
+    <picker mode="selector" range="{{grades}}" value="{{gradeIndex}}" bindchange="onGradeChange">
+      <view class="form-input picker-input">
+        {{form.grade}}级
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">专业</text>
+    <input class="form-input" placeholder="请输入专业" value="{{form.major}}" bindinput="onInputMajor" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">班级名称</text>
+    <input class="form-input" placeholder="请输入班级名称" value="{{form.className}}" bindinput="onInputClassName" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">人数</text>
+    <input class="form-input" type="number" placeholder="请输入人数" value="{{form.studentCount}}" bindinput="onInputStudentCount" />
+  </view>
+
+  <view class="section-title">禁排时间段</view>
+  <view class="section-desc">点击单元格切换禁排/可用状态</view>
+
+  <view class="grid-container">
+    <view class="grid-header">
+      <view class="grid-header-cell header-empty"></view>
+      <view class="grid-header-cell" wx:for="{{slotNumbers}}" wx:key="*this">
+        第{{item}}节
+      </view>
+    </view>
+
+    <view class="grid-row" wx:for="{{gridData}}" wx:key="dayIndex">
+      <view class="grid-row-label">{{item.dayLabel}}</view>
+      <view class="grid-cell {{cell.forbidden ? 'cell-forbidden' : 'cell-available'}}"
+            wx:for="{{item.cells}}" wx:for-item="cell" wx:key="key"
+            style="background-color: {{cell.forbidden ? '#FF6B6B' : '#E8F4FD'}};"
+            data-day="{{cell.day}}" data-slot="{{cell.slot}}"
+            bindtap="onToggleSlot">
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+</view>

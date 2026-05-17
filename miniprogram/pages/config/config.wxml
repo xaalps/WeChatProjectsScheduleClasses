@@ -1,0 +1,61 @@
+<nav-bar title="系统配置" />
+
+<view class="container">
+  <view class="section">
+    <view class="section-title">作息节次配置</view>
+    <view class="slot-list">
+      <view class="slot-item" wx:for="{{slots}}" wx:key="id">
+        <view class="slot-info">
+          <text class="slot-name">{{item.name}}</text>
+          <view class="slot-time" wx:if="{{editingSlot !== index}}">
+            <text>{{item.startTime}} - {{item.endTime}}</text>
+            <text class="edit-btn" bindtap="editSlot" data-index="{{index}}">编辑</text>
+          </view>
+          <view class="slot-time-edit" wx:if="{{editingSlot === index}}">
+            <picker mode="time" value="{{item.startTime}}" bindchange="onSlotStartTimeChange">
+              <view class="time-picker">{{item.startTime}}</view>
+            </picker>
+            <text class="time-sep">至</text>
+            <picker mode="time" value="{{item.endTime}}" bindchange="onSlotEndTimeChange">
+              <view class="time-picker">{{item.endTime}}</view>
+            </picker>
+            <text class="confirm-btn" bindtap="finishEditSlot">完成</text>
+          </view>
+        </view>
+        <view class="slot-delete" bindtap="deleteSlot" data-index="{{index}}">删除</view>
+      </view>
+    </view>
+    <view class="add-btn" bindtap="addSlot">+ 添加节次</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">学期周次配置（共{{semesterWeeks}}周）</view>
+    <view class="form-group">
+      <view class="form-label">学期总周数</view>
+      <picker mode="selector" range="{{weekOptions}}" bindchange="onSemesterWeeksChange">
+        <view class="picker-value">{{semesterWeeks}} 周</view>
+      </picker>
+    </view>
+    <view class="week-grid">
+      <view class="week-item {{week.enabled ? 'week-enabled' : 'week-disabled'}}"
+            wx:for="{{weeks}}" wx:key="week"
+            bindtap="toggleWeek" data-index="{{index}}">
+        <view class="week-num">第{{item.week}}周</view>
+        <view class="week-switch {{item.enabled ? 'on' : 'off'}}"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">每周上课天数</view>
+    <view class="form-group">
+      <picker mode="selector" range="{{weekdayOptions}}" bindchange="onWeekdayChange">
+        <view class="picker-value">{{weekdays}} 天/周</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="save-bar">
+    <button class="btn-primary" bindtap="saveConfig" disabled="{{!isModified}}">保存配置</button>
+  </view>
+</view>

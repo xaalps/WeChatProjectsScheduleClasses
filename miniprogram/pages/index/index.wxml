@@ -1,0 +1,88 @@
+<view class="container">
+  <!-- 顶部欢迎区 -->
+  <view class="welcome-section">
+    <view class="welcome-title">高校排课系统</view>
+    <view class="welcome-subtitle">智能排课 · 高效管理 · 数据可视化</view>
+  </view>
+
+  <!-- 统计卡片区 -->
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="goToTeachers">
+      <view class="stat-icon tag-blue">师</view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.teachers}}</view>
+        <view class="stat-label">教师总数</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToClasses">
+      <view class="stat-icon tag-green">班</view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.classes}}</view>
+        <view class="stat-label">班级总数</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToRooms">
+      <view class="stat-icon tag-orange">室</view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.rooms}}</view>
+        <view class="stat-label">教室总数</view>
+      </view>
+    </view>
+    <view class="stat-card" bindtap="goToCourses">
+      <view class="stat-icon tag-blue">课</view>
+      <view class="stat-info">
+        <view class="stat-value">{{stats.courses}}</view>
+        <view class="stat-label">课程总数</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷功能区 -->
+  <view class="section-title">快捷功能</view>
+  <view class="func-grid">
+    <view class="func-card func-primary" bindtap="goToSchedule">
+      <view class="func-icon">📅</view>
+      <view class="func-name">自动排课</view>
+      <view class="func-desc">智能生成课程表</view>
+    </view>
+    <view class="func-card" bindtap="goToTimetable">
+      <view class="func-icon">📋</view>
+      <view class="func-name">课表查看</view>
+      <view class="func-desc">查看教师/班级课表</view>
+    </view>
+    <view class="func-card" bindtap="goToConfig">
+      <view class="func-icon">⚙️</view>
+      <view class="func-name">系统配置</view>
+      <view class="func-desc">作息时间与周次</view>
+    </view>
+    <view class="func-card" bindtap="goToExport">
+      <view class="func-icon">📤</view>
+      <view class="func-name">导出课表</view>
+      <view class="func-desc">导出Excel/CSV</view>
+    </view>
+    <view class="func-card func-dev" bindtap="onGenerateTestData">
+      <view class="func-icon">🧪</view>
+      <view class="func-name">生成测试数据</view>
+      <view class="func-desc">一键生成并排课</view>
+    </view>
+    <view class="func-card" bindtap="goToData">
+      <view class="func-icon">📊</view>
+      <view class="func-name">数据管理</view>
+      <view class="func-desc">导入导出与统计</view>
+    </view>
+  </view>
+
+  <!-- 底部状态区 -->
+  <view class="status-bar">
+    <view class="status-item">
+      <text class="status-label">排课状态：</text>
+      <text class="status-value {{scheduleStatus.hasSchedule ? 'status-ok' : 'status-pending'}}">
+        {{scheduleStatus.hasSchedule ? '已排课' : '未排课'}}
+      </text>
+    </view>
+    <view class="status-item" wx:if="{{scheduleStatus.lastTime}}">
+      <text class="status-label">最近生成：</text>
+      <text class="status-value">{{scheduleStatus.lastTime}}</text>
+    </view>
+  </view>
+</view>

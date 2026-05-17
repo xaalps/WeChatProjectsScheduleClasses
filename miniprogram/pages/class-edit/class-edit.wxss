@@ -1,0 +1,89 @@
+.page-container {
+  padding: 20rpx;
+  padding-top: 0;
+}
+
+.picker-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.picker-arrow {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin: 30rpx 0 10rpx;
+}
+
+.section-desc {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 20rpx;
+}
+
+.grid-container {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  overflow-x: auto;
+}
+
+.grid-header {
+  display: flex;
+  align-items: center;
+}
+
+.grid-header-cell {
+  width: 72rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  color: #666;
+  flex-shrink: 0;
+}
+
+.header-empty {
+  width: 80rpx;
+}
+
+.grid-row {
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.grid-row-label {
+  width: 80rpx;
+  font-size: 22rpx;
+  color: #666;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.grid-cell {
+  width: 72rpx;
+  height: 60rpx;
+  margin: 2rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.cell-available {
+  background: #f0f2f5;
+}
+
+.cell-forbidden {
+  background: #4A6CF7;
+}
+
+.save-btn {
+  margin: 40rpx 0;
+}

@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 导出类型 -->
+  <view class="section">
+    <view class="section-title">导出类型</view>
+    <picker mode="selector" range="{{exportTypes}}" range-key="label" bindchange="onTypeChange">
+      <view class="picker-display">{{selectedTypeLabel || '请选择'}}</view>
+    </picker>
+  </view>
+
+  <!-- 选择器 -->
+  <view class="section" wx:if="{{selectedType === 'teacher'}}">
+    <view class="section-title">选择教师</view>
+    <picker mode="selector" range="{{teachers}}" range-key="name" bindchange="onTeacherChange">
+      <view class="picker-display">{{selectedTeacherName || '请选择'}}</view>
+    </picker>
+  </view>
+
+  <view class="section" wx:if="{{selectedType === 'class'}}">
+    <view class="section-title">选择班级</view>
+    <picker mode="selector" range="{{classes}}" range-key="name" bindchange="onClassChange">
+      <view class="picker-display">{{selectedClassName || '请选择'}}</view>
+    </picker>
+  </view>
+
+  <view class="section" wx:if="{{selectedType === 'room'}}">
+    <view class="section-title">选择教室</view>
+    <picker mode="selector" range="{{rooms}}" range-key="name" bindchange="onRoomChange">
+      <view class="picker-display">{{selectedRoomName || '请选择'}}</view>
+    </picker>
+  </view>
+
+  <!-- 周次范围 -->
+  <view class="section">
+    <view class="section-title">导出周次范围</view>
+    <view class="week-range">
+      <picker mode="selector" range="{{weekNumbers}}" bindchange="onWeekStartChange">
+        <view class="week-picker">第{{weekStart}}周</view>
+      </picker>
+      <text class="range-sep">至</text>
+      <picker mode="selector" range="{{weekNumbers}}" bindchange="onWeekEndChange">
+        <view class="week-picker">第{{weekEnd}}周</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 预览区 -->
+  <view class="section preview-section">
+    <view class="section-title">预览（显示前10条）</view>
+    <view class="preview-table">
+      <view class="preview-header-row">
+        <text class="preview-cell" wx:for="{{previewHeaders}}" wx:key="index">{{item}}</text>
+      </view>
+      <view class="preview-data-row" wx:for="{{previewData}}" wx:key="index">
+        <text class="preview-cell">{{item.week}}</text>
+        <text class="preview-cell">{{item.day}}</text>
+        <text class="preview-cell">{{item.slot}}</text>
+        <text class="preview-cell">{{item.courseName}}</text>
+        <text class="preview-cell">{{item.teacherName}}</text>
+        <text class="preview-cell">{{item.className}}</text>
+        <text class="preview-cell">{{item.roomName}}</text>
+      </view>
+      <view class="preview-empty" wx:if="{{previewData.length === 0}}">
+        <text>暂无数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导出按钮 -->
+  <view class="export-bar">
+    <button class="btn-export {{isExporting ? 'btn-loading' : ''}}" 
+            bindtap="exportData" 
+            disabled="{{isExporting}}">
+      {{isExporting ? '导出中...' : '导出CSV'}}
+    </button>
+  </view>
+</view>

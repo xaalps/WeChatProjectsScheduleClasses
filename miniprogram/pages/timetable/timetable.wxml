@@ -1,0 +1,84 @@
+<view class="container">
+  <!-- 顶部Tab切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'teacher' ? 'active' : ''}}" bindtap="switchTab" data-tab="teacher">
+      教师课表
+    </view>
+    <view class="tab-item {{activeTab === 'class' ? 'active' : ''}}" bindtap="switchTab" data-tab="class">
+      班级课表
+    </view>
+    <view class="tab-item {{activeTab === 'room' ? 'active' : ''}}" bindtap="switchTab" data-tab="room">
+      教室课表
+    </view>
+  </view>
+
+  <!-- 选择器 -->
+  <view class="selector-section">
+    <view class="selector-row" wx:if="{{activeTab === 'teacher'}}">
+      <text class="selector-label">选择教师</text>
+      <picker mode="selector" range="{{teachers}}" range-key="name" bindchange="onTeacherChange">
+        <view class="picker-value">{{selectedTeacherName || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="selector-row" wx:if="{{activeTab === 'class'}}">
+      <text class="selector-label">选择班级</text>
+      <picker mode="selector" range="{{classes}}" range-key="name" bindchange="onClassChange">
+        <view class="picker-value">{{selectedClassName || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="selector-row" wx:if="{{activeTab === 'room'}}">
+      <text class="selector-label">选择教室</text>
+      <picker mode="selector" range="{{rooms}}" range-key="name" bindchange="onRoomChange">
+        <view class="picker-value">{{selectedRoomName || '请选择'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 周次切换 -->
+  <view class="week-switcher">
+    <text class="week-btn" bindtap="prevWeek">◀</text>
+    <text class="week-text">第{{currentWeek}}周</text>
+    <text class="week-btn" bindtap="nextWeek">▶</text>
+  </view>
+
+  <!-- 课表网格 -->
+  <view class="timetable-section">
+    <scroll-view scroll-x="true" class="timetable-scroll">
+      <view class="timetable-grid">
+        <!-- 表头 -->
+        <view class="grid-row header-row">
+          <view class="grid-cell cell-slot">节次</view>
+          <view class="grid-cell">周一</view>
+          <view class="grid-cell">周二</view>
+          <view class="grid-cell">周三</view>
+          <view class="grid-cell">周四</view>
+          <view class="grid-cell">周五</view>
+        </view>
+        <!-- 数据行 -->
+        <view class="grid-row" wx:for="{{scheduleGrid}}" wx:key="slot">
+          <view class="grid-cell cell-slot">第{{index + 1}}节</view>
+          <view class="grid-cell {{cell ? 'cell-has-course' : 'cell-empty'}}" 
+                wx:for="{{item}}" 
+                wx:for-item="cell"
+                wx:for-index="dayIdx"
+                wx:key="dayIdx"
+                bindtap="onCellLongPress"
+                data-slot="{{index}}"
+                data-day="{{dayIdx}}">
+            <text class="cell-course" wx:if="{{cell}}">{{cell.courseName}}</text>
+            <text class="cell-room" wx:if="{{cell}}">{{cell.roomName}}</text>
+          </view>
+        </view>
+        <!-- 空状态 -->
+        <view class="empty-state" wx:if="{{scheduleGrid.length === 0}}">
+          <text>暂无课表数据</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 提示 -->
+  <view class="tip-bar">
+    <text>💡 长按课程单元格可调整时间或教室</text>
+  </view>
+</view>

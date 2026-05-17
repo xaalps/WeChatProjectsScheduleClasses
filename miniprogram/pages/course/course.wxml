@@ -1,0 +1,37 @@
+<nav-bar title="课程管理" />
+
+<view class="page-container">
+  <view class="stat-bar">
+    <text class="stat-text">共 {{totalCount}} 门课程</text>
+  </view>
+
+  <view class="list">
+    <view class="list-item" wx:for="{{courses}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onCourseTap">
+      <view class="item-content">
+        <view class="item-title">
+          {{item.name}}
+          <text class="tag {{item.roomTypeTag}}">{{item.requiredRoomType || '普通教室'}}</text>
+        </view>
+        <view class="item-desc">授课教师：{{item.teacherName}}</view>
+        <view class="item-extra">
+          关联班级：{{item.classCount}} 个 · 周课时：{{item.weeklyHours || 0}}
+          <text wx:if="{{item.isContinuous}}" class="continuous-mark">连堂</text>
+        </view>
+      </view>
+      <view class="item-actions">
+        <view class="action-delete" catchtap="onDeleteCourse" data-id="{{item.id}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{courses.length === 0}}">
+    暂无课程，点击右下角添加
+  </view>
+</view>
+
+<view class="fab" bindtap="onAddCourse">
+  <text class="fab-icon">+</text>
+</view>

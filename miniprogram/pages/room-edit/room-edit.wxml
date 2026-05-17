@@ -1,0 +1,61 @@
+<nav-bar title="{{title}}" />
+
+<view class="page-container">
+  <view class="form-group">
+    <text class="form-label">教室编号</text>
+    <input class="form-input" placeholder="请输入教室编号" value="{{form.number}}" bindinput="onInputNumber" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">位置</text>
+    <input class="form-input" placeholder="请输入位置（如：教学楼A-301）" value="{{form.location}}" bindinput="onInputLocation" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">容纳人数</text>
+    <input class="form-input" type="number" placeholder="请输入容纳人数" value="{{form.capacity}}" bindinput="onInputCapacity" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">教室类型</text>
+    <picker mode="selector" range="{{roomTypes}}" value="{{typeIndex}}" bindchange="onTypeChange">
+      <view class="form-input picker-input">
+        {{form.type}}
+        <text class="picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">适配课程类型（点击多选）</text>
+    <view class="ct-list">
+      <view wx:for="{{courseTypes}}" wx:key="*this"
+            class="ct-btn {{form.suitCourseTypes.indexOf(item) > -1 ? 'ct-btn-sel' : ''}}"
+            bindtap="onToggleCourseType" data-type="{{item}}"
+            hover-class="ct-btn-hover">
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">锁定时段</view>
+  <view class="section-desc">点击单元格切换锁定/可用状态</view>
+
+  <view class="grid-wrap">
+    <view class="grid-header">
+      <view class="gh-corner"></view>
+      <view class="gh-cell" wx:for="{{slotNumbers}}" wx:key="*this">第{{item}}节</view>
+    </view>
+    <view class="grid-row" wx:for="{{gridData}}" wx:key="dayIndex">
+      <view class="gr-label">{{item.dayLabel}}</view>
+      <view class="gc {{cell.locked ? 'gc-locked' : 'gc-free'}}"
+            wx:for="{{item.cells}}" wx:for-item="cell" wx:key="key"
+            data-day="{{cell.day}}" data-slot="{{cell.slot}}"
+            bindtap="onToggleSlot"
+            hover-class="gc-hover">
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+</view>

@@ -1,0 +1,34 @@
+<nav-bar title="教室管理" />
+
+<view class="page-container">
+  <view class="stat-bar">
+    <text class="stat-text">共 {{totalCount}} 间教室</text>
+  </view>
+
+  <view class="list">
+    <view class="list-item" wx:for="{{rooms}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="onRoomTap">
+      <view class="item-content">
+        <view class="item-title">
+          {{item.number}}
+          <text class="tag {{item.tagClass}}">{{item.type}}</text>
+        </view>
+        <view class="item-desc">{{item.location || '未设置位置'}}</view>
+        <view class="item-extra">容纳人数：{{item.capacity || 0}} 人</view>
+      </view>
+      <view class="item-actions">
+        <view class="action-delete" catchtap="onDeleteRoom" data-id="{{item.id}}">
+          删除
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-tip" wx:if="{{rooms.length === 0}}">
+    暂无教室，点击右下角添加
+  </view>
+</view>
+
+<view class="fab" bindtap="onAddRoom">
+  <text class="fab-icon">+</text>
+</view>

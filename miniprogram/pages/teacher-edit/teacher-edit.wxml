@@ -1,0 +1,47 @@
+<nav-bar title="{{title}}" />
+
+<view class="page-container">
+  <view class="form-group">
+    <text class="form-label">姓名</text>
+    <input class="form-input" placeholder="请输入教师姓名" value="{{form.name}}" bindinput="onInputName" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">所属院系</text>
+    <input class="form-input" placeholder="请输入所属院系" value="{{form.department}}" bindinput="onInputDepartment" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">单日最大课时</text>
+    <input class="form-input" type="number" placeholder="默认8" value="{{form.maxDailyHours}}" bindinput="onInputMaxDaily" />
+  </view>
+
+  <view class="form-group">
+    <text class="form-label">周最大课时</text>
+    <input class="form-input" type="number" placeholder="默认20" value="{{form.maxWeeklyHours}}" bindinput="onInputMaxWeekly" />
+  </view>
+
+  <view class="section-title">禁排时间段</view>
+  <view class="section-desc">点击单元格切换禁排/可用状态</view>
+
+  <view class="grid-container">
+    <view class="grid-header">
+      <view class="grid-header-cell header-empty"></view>
+      <view class="grid-header-cell" wx:for="{{slots}}" wx:key="*this">
+        第{{item}}节
+      </view>
+    </view>
+
+    <view class="grid-row" wx:for="{{gridData}}" wx:key="dayIndex">
+      <view class="grid-row-label">{{item.dayLabel}}</view>
+      <view class="grid-cell {{cell.forbidden ? 'cell-forbidden' : 'cell-available'}}"
+            wx:for="{{item.cells}}" wx:for-item="cell" wx:key="key"
+            style="background-color: {{cell.forbidden ? '#FF6B6B' : '#E8F4FD'}};"
+            data-day="{{cell.day}}" data-slot="{{cell.slot}}"
+            bindtap="onToggleSlot">
+      </view>
+    </view>
+  </view>
+
+  <view class="btn-primary save-btn" bindtap="onSave">保存</view>
+</view>
